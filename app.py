@@ -282,8 +282,8 @@ for p in catalogo:
     coincide_aroma = (filtro_aroma == "Todos" or p["aroma"] == filtro_aroma)
     if coincide_texto and coincide_genero and coincide_aroma:
         perfumes_filtrados.append(p)
-
-  st.write("")
+        
+st.write("")
 
 if not perfumes_filtrados:
     st.warning("No encontramos fragancias con ese filtro. Prueba seleccionando 'Todos'.")

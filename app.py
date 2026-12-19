@@ -10,17 +10,11 @@ from io import BytesIO
 from PIL import Image
 from google import genai
 
-st.set_page_config(
-    page_title="TIENDA VENUS",
-    page_icon="✨",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
+st.set_page_config(page_title="TIENDA VENUS", page_icon="✨", layout="wide", initial_sidebar_state="expanded")
 
 components.html("""
 <script>
 const parentDoc = window.parent.document;
-
 if (!parentDoc.getElementById('gold-particles')) {
     const canvas = parentDoc.createElement('canvas');
     canvas.id = 'gold-particles';
@@ -32,47 +26,26 @@ if (!parentDoc.getElementById('gold-particles')) {
     canvas.style.pointerEvents = 'none';
     canvas.style.zIndex = '0';
     parentDoc.body.appendChild(canvas);
-
     const ctx = canvas.getContext('2d');
     let w = canvas.width = window.parent.innerWidth;
     let h = canvas.height = window.parent.innerHeight;
-    window.parent.addEventListener('resize', () => {
-        w = canvas.width = window.parent.innerWidth;
-        h = canvas.height = window.parent.innerHeight;
-    });
-
-    const particles = Array.from({length: 55}, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 2.2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -(Math.random() * 0.55 + 0.15),
-        alpha: Math.random() * 0.65 + 0.2
-    }));
-
+    window.parent.addEventListener('resize', () => { w = canvas.width = window.parent.innerWidth; h = canvas.height = window.parent.innerHeight; });
+    const particles = Array.from({length: 55}, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 0.6, vx: (Math.random() - 0.5) * 0.35, vy: -(Math.random() * 0.55 + 0.15), alpha: Math.random() * 0.65 + 0.2 }));
     function draw() {
         ctx.clearRect(0, 0, w, h);
         for (let p of particles) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
-            ctx.shadowBlur = 8;
-            ctx.shadowColor = '#FCF6BA';
-            ctx.fill();
-            p.x += p.vx;
-            p.y += p.vy;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`; ctx.shadowBlur = 8; ctx.shadowColor = '#FCF6BA'; ctx.fill();
+            p.x += p.vx; p.y += p.vy;
             if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-            if (p.x < -10) p.x = w + 10;
-            if (p.x > w + 10) p.x = -10;
+            if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
         }
         requestAnimationFrame(draw);
     }
     draw();
 }
-
 setInterval(() => {
-    const cards = parentDoc.querySelectorAll('.perfume-card');
-    cards.forEach(card => {
+    parentDoc.querySelectorAll('.perfume-card').forEach(card => {
         if (card.dataset.tiltBound) return;
         card.dataset.tiltBound = 'true';
         card.addEventListener('mousemove', (e) => {
@@ -81,9 +54,7 @@ setInterval(() => {
             const y = (e.clientY - rect.top) / rect.height - 0.5;
             card.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-6px)`;
         });
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(700px) rotateY(0deg) rotateX(0deg) translateY(0px)';
-        });
+        card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(700px) rotateY(0deg) rotateX(0deg) translateY(0px)'; });
     });
 }, 800);
 </script>
@@ -92,178 +63,28 @@ setInterval(() => {
 st.markdown("""
 <style>
 @import url('https://googleapis.com');
-
-@keyframes goldShimmer {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
-}
-
-@keyframes marqueeScroll {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-}
-
-@keyframes floatSlow {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
-}
-
-@keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 10px 35px rgba(0,0,0,0.85), 0 0 15px rgba(212,175,55,0.2); }
-    50% { box-shadow: 0 14px 45px rgba(0,0,0,0.95), 0 0 32px rgba(212,175,55,0.48); }
-}
-
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-    background: radial-gradient(circle at 50% 0%, #19150D 0%, #090B10 60%, #050609 100%) !important;
-    color: #F5F5F5 !important;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #0D1018 !important;
-    border-right: 1px solid rgba(212, 175, 55, 0.28);
-}
-
-.hero-banner {
-    position: relative;
-    z-index: 1;
-    background: linear-gradient(145deg, rgba(34, 29, 18, 0.88) 0%, rgba(11, 13, 18, 0.96) 100%);
-    border: 1px solid rgba(212, 175, 55, 0.55);
-    border-radius: 22px;
-    padding: 2.1rem 1rem 1.4rem 1rem;
-    text-align: center;
-    margin-bottom: 1.5rem;
-    animation: pulseGlow 4s infinite ease-in-out;
-    overflow: hidden;
-}
-
-.hero-title {
-    font-family: 'Cinzel', serif !important;
-    font-size: clamp(2.2rem, 5.5vw, 3.7rem);
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    background: linear-gradient(90deg, #AA771C 0%, #FCF6BA 25%, #D4AF37 50%, #FCF6BA 75%, #AA771C);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: goldShimmer 4.5s linear infinite;
-    margin: 0 0 14px 0;
-}
-
-.marquee-wrap {
-    width: 100%;
-    overflow: hidden;
-    border-top: 1px solid rgba(212, 175, 55, 0.25);
-    padding-top: 10px;
-    white-space: nowrap;
-}
-
-.marquee-track {
-    display: inline-block;
-    animation: marqueeScroll 18s linear infinite;
-    color: #E6C775;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    font-weight: 600;
-}
-
-.perfume-card {
-    position: relative;
-    z-index: 1;
-    background: linear-gradient(160deg, rgba(22, 27, 40, 0.92) 0%, rgba(12, 15, 24, 0.98) 100%);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 18px;
-    padding: 15px;
-    margin-bottom: 14px;
-    transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
-    transform-style: preserve-3d;
-}
-
-.perfume-card:hover {
-    border-color: rgba(252, 246, 186, 0.9);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 26px rgba(212, 175, 55, 0.32);
-}
-
-.perfume-card img {
-    border-radius: 12px !important;
-    animation: floatSlow 5s ease-in-out infinite;
-}
-
-.badge-genero {
-    display: inline-block;
-    background: rgba(212, 175, 55, 0.18);
-    color: #F3D98B;
-    border: 1px solid rgba(212, 175, 55, 0.5);
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.badge-aroma {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.08);
-    color: #CBD5E1;
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    margin-left: 5px;
-    margin-bottom: 6px;
-}
-
-.marca-txt {
-    color: #D4AF37;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-top: 6px;
-}
-
-.nombre-txt {
-    color: #FFFFFF;
-    font-size: 1.18rem;
-    font-weight: 700;
-    margin: 2px 0 6px 0;
-}
-
-.notas-txt {
-    color: #94A3B8;
-    font-size: 0.85rem;
-    line-height: 1.45;
-    min-height: 44px;
-}
-
-.precio-txt {
-    font-size: 1.42rem;
-    font-weight: 800;
-    color: #FCF6BA;
-    margin: 10px 0 10px 0;
-    text-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
-}
-
-div.stButton > button {
-    background: linear-gradient(90deg, #AA771C, #FCF6BA, #D4AF37) !important;
-    background-size: 200% auto !important;
-    color: #0B0D12 !important;
-    font-weight: 800 !important;
-    border: none !important;
-    border-radius: 11px !important;
-    transition: all 0.25s ease !important;
-    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3) !important;
-}
-
-div.stButton > button:hover {
-    background-position: right center !important;
-    transform: scale(1.03) !important;
-    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6) !important;
-}
-
-div.stButton > button p, div.stButton > button span {
-    color: #0B0D12 !important;
-    font-weight: 800 !important;
-}
+@keyframes goldShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+@keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+@keyframes pulseGlow { 0%, 100% { box-shadow: 0 10px 35px rgba(0,0,0,0.85), 0 0 15px rgba(212,175,55,0.2); } 50% { box-shadow: 0 14px 45px rgba(0,0,0,0.95), 0 0 32px rgba(212,175,55,0.48); } }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: radial-gradient(circle at 50% 0%, #19150D 0%, #090B10 60%, #050609 100%) !important; color: #F5F5F5 !important; font-family: 'Plus Jakarta Sans', sans-serif; }
+[data-testid="stSidebar"] { background-color: #0D1018 !important; border-right: 1px solid rgba(212, 175, 55, 0.28); }
+.hero-banner { position: relative; z-index: 1; background: linear-gradient(145deg, rgba(34, 29, 18, 0.88) 0%, rgba(11, 13, 18, 0.96) 100%); border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 22px; padding: 2.1rem 1rem 1.4rem 1rem; text-align: center; margin-bottom: 1.5rem; animation: pulseGlow 4s infinite ease-in-out; overflow: hidden; }
+.hero-title { font-family: 'Cinzel', serif !important; font-size: clamp(2.2rem, 5.5vw, 3.7rem); font-weight: 800; letter-spacing: 0.22em; background: linear-gradient(90deg, #AA771C 0%, #FCF6BA 25%, #D4AF37 50%, #FCF6BA 75%, #AA771C); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: goldShimmer 4.5s linear infinite; margin: 0 0 14px 0; }
+.marquee-wrap { width: 100%; overflow: hidden; border-top: 1px solid rgba(212, 175, 55, 0.25); padding-top: 10px; white-space: nowrap; }
+.marquee-track { display: inline-block; animation: marqueeScroll 18s linear infinite; color: #E6C775; font-size: 0.78rem; letter-spacing: 0.2em; font-weight: 600; }
+.perfume-card { position: relative; z-index: 1; background: linear-gradient(160deg, rgba(22, 27, 40, 0.92) 0%, rgba(12, 15, 24, 0.98) 100%); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 18px; padding: 15px; margin-bottom: 14px; transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease; transform-style: preserve-3d; }
+.perfume-card:hover { border-color: rgba(252, 246, 186, 0.9); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 26px rgba(212, 175, 55, 0.32); }
+.perfume-card img { border-radius: 12px !important; animation: floatSlow 5s ease-in-out infinite; }
+.badge-genero { display: inline-block; background: rgba(212, 175, 55, 0.18); color: #F3D98B; border: 1px solid rgba(212, 175, 55, 0.5); padding: 3px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin-bottom: 6px; }
+.badge-aroma { display: inline-block; background: rgba(255, 255, 255, 0.08); color: #CBD5E1; padding: 3px 11px; border-radius: 999px; font-size: 0.74rem; margin-left: 5px; margin-bottom: 6px; }
+.marca-txt { color: #D4AF37; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 6px; }
+.nombre-txt { color: #FFFFFF; font-size: 1.18rem; font-weight: 700; margin: 2px 0 6px 0; }
+.notas-txt { color: #94A3B8; font-size: 0.85rem; line-height: 1.45; min-height: 44px; }
+.precio-txt { font-size: 1.42rem; font-weight: 800; color: #FCF6BA; margin: 10px 0 10px 0; text-shadow: 0 0 14px rgba(212, 175, 55, 0.35); }
+div.stButton > button { background: linear-gradient(90deg, #AA771C, #FCF6BA, #D4AF37) !important; background-size: 200% auto !important; color: #0B0D12 !important; font-weight: 800 !important; border: none !important; border-radius: 11px !important; transition: all 0.25s ease !important; box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3) !important; }
+div.stButton > button:hover { background-position: right center !important; transform: scale(1.03) !important; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6) !important; }
+div.stButton > button p, div.stButton > button span { color: #0B0D12 !important; font-weight: 800 !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -272,66 +93,12 @@ ARCHIVO_CATALOGO = "catalogo_venus.json"
 WHATSAPP_TIENDA = "569" + "37385138"
 
 PERFUMES_BASE = [
-    {
-        "id": 1,
-        "nombre": "Yara (Rosa)",
-        "marca": "Lattafa",
-        "genero": "Mujer",
-        "aroma": "Dulce / Vainilla",
-        "notas": "Orquídea, heliotropo, frutas tropicales y vainilla cremosa estilo malvavisco.",
-        "precio": 34990,
-        "imagen": "https://pexels.com"
-    },
-    {
-        "id": 2,
-        "nombre": "Khamrah",
-        "marca": "Lattafa",
-        "genero": "Unisex",
-        "aroma": "Dulce / Vainilla",
-        "notas": "Canela, nuez moscada, dátiles, praliné y vainilla licorosa (inspirado en Angels' Share).",
-        "precio": 42990,
-        "imagen": "https://pexels.com"
-    },
-    {
-        "id": 3,
-        "nombre": "Hawas Ice",
-        "marca": "Rasasi",
-        "genero": "Hombre",
-        "aroma": "Fresco / Cítrico",
-        "notas": "Manzana fresca, limón italiano, menta helada y ámbar limpio de altísima duración.",
-        "precio": 48990,
-        "imagen": "https://pexels.com"
-    },
-    {
-        "id": 4,
-        "nombre": "Club de Nuit Intense Man",
-        "marca": "Armaf",
-        "genero": "Hombre",
-        "aroma": "Intenso / Amaderado",
-        "notas": "Limón, piña ahumada, abedul y almizcle (inspirado en Creed Aventus).",
-        "precio": 39990,
-        "imagen": "https://pexels.com"
-    },
-    {
-        "id": 5,
-        "nombre": "Delilah",
-        "marca": "Maison Alhambra",
-        "genero": "Mujer",
-        "aroma": "Floral / Frutal",
-        "notas": "Rosa turca, lichi, ruibarbo y almizcle blanco elegante (inspirado en Parfums de Marly Delina).",
-        "precio": 32990,
-        "imagen": "https://pexels.com"
-    },
-    {
-        "id": 6,
-        "nombre": "9PM",
-        "marca": "Afnan",
-        "genero": "Hombre",
-        "aroma": "Dulce / Vainilla",
-        "notas": "Manzana, canela, flor de azahar, vainilla y haba tonka ideal para salir de noche.",
-        "precio": 38990,
-        "imagen": "https://pexels.com"
-    }
+    {"id": 1, "nombre": "Yara (Rosa)", "marca": "Lattafa", "genero": "Mujer", "aroma": "Dulce / Vainilla", "notas": "Orquídea, heliotropo, frutas tropicales y vainilla cremosa estilo malvavisco.", "precio": 34990, "imagen": "https://pexels.com"},
+    {"id": 2, "nombre": "Khamrah", "marca": "Lattafa", "genero": "Unisex", "aroma": "Dulce / Vainilla", "notas": "Canela, nuez moscada, dátiles, praliné y vainilla licorosa (inspirado en Angels' Share).", "precio": 42990, "imagen": "https://pexels.com"},
+    {"id": 3, "nombre": "Hawas Ice", "marca": "Rasasi", "genero": "Hombre", "aroma": "Fresco / Cítrico", "notas": "Manzana fresca, limón italiano, menta helada y ámbar limpio de altísima duración.", "precio": 48990, "imagen": "https://pexels.com"},
+    {"id": 4, "nombre": "Club de Nuit Intense Man", "marca": "Armaf", "genero": "Hombre", "aroma": "Intenso / Amaderado", "notas": "Limón, piña ahumada, abedul y almizcle (inspirado en Creed Aventus).", "precio": 39990, "imagen": "https://pexels.com"},
+    {"id": 5, "nombre": "Delilah", "marca": "Maison Alhambra", "genero": "Mujer", "aroma": "Floral / Frutal", "notas": "Rosa turca, lichi, ruibarbo y almizcle blanco elegante (inspirado en Parfums de Marly Delina).", "precio": 32990, "imagen": "https://pexels.com"},
+    {"id": 6, "nombre": "9PM", "marca": "Afnan", "genero": "Hombre", "aroma": "Dulce / Vainilla", "notas": "Manzana, canela, flor de azahar, vainilla y haba tonka ideal para salir de noche.", "precio": 38990, "imagen": "https://pexels.com"}
 ]
 
 def obtener_logo_b64():
@@ -383,17 +150,7 @@ def mostrar_tarjeta_perfume(perfume, key_prefix):
         st.image(perfume["imagen"], use_container_width=True)
     else:
         st.markdown('<div style="height:170px;display:flex;align-items:center;justify-content:center;background:#1A2030;border-radius:12px;font-size:3rem;">🧴</div>', unsafe_allow_html=True)
-    st.markdown(f"""
-        <div style="margin-top: 8px;">
-            <span class="badge-genero">{perfume['genero']}</span>
-            <span class="badge-aroma">{perfume['aroma']}</span>
-        </div>
-        <div class="marca-txt">{perfume['marca']}</div>
-        <div class="nombre-txt">{perfume['nombre']}</div>
-        <div class="notas-txt">{perfume['notas']}</div>
-        <div class="precio-txt">${perfume['precio']:,} CLP</div>
-    """.replace(",", "."), unsafe_allow_html=True)
-
+    st.markdown(f'<div style="margin-top:8px;"><span class="badge-genero">{perfume["genero"]}</span><span class="badge-aroma">{perfume["aroma"]}</span></div><div class="marca-txt">{perfume["marca"]}</div><div class="nombre-txt">{perfume["nombre"]}</div><div class="notas-txt">{perfume["notas"]}</div><div class="precio-txt">${perfume["precio"]:,} CLP</div>'.replace(",", "."), unsafe_allow_html=True)
     if st.button("🛒 Agregar al pedido", key=f"{key_prefix}_{perfume['id']}", use_container_width=True):
         st.session_state.carrito.append(perfume)
         st.toast(f"✅ {perfume['nombre']} agregado a tu pedido")
@@ -411,40 +168,15 @@ if "ia_texto" not in st.session_state:
 if "ia_ids" not in st.session_state:
     st.session_state.ia_ids = []
 
-st.markdown(f"""
-{logo_html_bg}
-<div class="hero-banner">
-    {logo_html_hero}
-    <h1 class="hero-title">TIENDA VENUS</h1>
-    <div class="marquee-wrap">
-        <div class="marquee-track">
-            ✦ FRAGANCIAS ÁRABES ORIGINALES &nbsp;&nbsp;•&nbsp;&nbsp; MUJER • HOMBRE • UNISEX &nbsp;&nbsp;•&nbsp;&nbsp; ALTA FIJACIÓN &nbsp;&nbsp;•&nbsp;&nbsp; ENVÍOS A TODO CHILE &nbsp;&nbsp;•&nbsp;&nbsp;
-            ✦ FRAGANCIAS ÁRABES ORIGINALES &nbsp;&nbsp;•&nbsp;&nbsp; MUJER • HOMBRE • UNISEX &nbsp;&nbsp;•&nbsp;&nbsp; ALTA FIJACIÓN &nbsp;&nbsp;•&nbsp;&nbsp; ENVÍOS A TODO CHILE &nbsp;&nbsp;•&nbsp;&nbsp;
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(f'{logo_html_bg}<div class="hero-banner">{logo_html_hero}<h1 class="hero-title">TIENDA VENUS</h1><div class="marquee-wrap"><div class="marquee-track">✦ FRAGANCIAS ÁRABES ORIGINALES &nbsp;&nbsp;•&nbsp;&nbsp; MUJER • HOMBRE • UNISEX &nbsp;&nbsp;•&nbsp;&nbsp; ALTA FIJACIÓN &nbsp;&nbsp;•&nbsp;&nbsp; ENVÍOS A TODO CHILE &nbsp;&nbsp;•&nbsp;&nbsp; ✦ FRAGANCIAS ÁRABES ORIGINALES &nbsp;&nbsp;•&nbsp;&nbsp; MUJER • HOMBRE • UNISEX &nbsp;&nbsp;•&nbsp;&nbsp; ALTA FIJACIÓN &nbsp;&nbsp;•&nbsp;&nbsp; ENVÍOS A TODO CHILE &nbsp;&nbsp;•&nbsp;&nbsp;</div></div></div>', unsafe_allow_html=True)
 
 with st.expander("🤖 Asesor de Fragancias IA — ¿No sabes cuál elegir? Cuéntame qué estilo buscas", expanded=True):
     consulta_ia = st.text_input("Ej: Busco un perfume de mujer dulce que dure todo el día, o uno de hombre fresco para verano...")
     if st.button("✨ Pedir recomendación", use_container_width=True):
         if consulta_ia.strip():
             with st.spinner("Analizando nuestras fragancias disponibles..."):
-                resumen_stock = "\n".join([
-                    f"- ID:{p['id']} | {p['nombre']} ({p['marca']}) | Género: {p['genero']} | Aroma: {p['aroma']} | Precio: ${p['precio']:,} CLP | Notas: {p['notas']}"
-                    for p in catalogo
-                ])
-                prompt = f"""
-Eres el asesor experto en perfumería árabe de TIENDA VENUS en Chile.
-Recomienda 2 o 3 opciones exactas de nuestro inventario disponible según lo que pide el cliente.
-Responde corto, elegante y menciona los precios en CLP.
-OBLIGATORIO: Al final del todo de tu respuesta, escribe exactamente una línea con los IDs recomendados en este formato: IDS_RECOMENDADOS: [1, 2]
-
-Inventario disponible:
-{resumen_stock}
-
-Consulta del cliente: {consulta_ia}
-"""
+                resumen_stock = "\n".join([f"- ID:{p['id']} | {p['nombre']} ({p['marca']}) | Género: {p['genero']} | Aroma: {p['aroma']} | Precio: ${p['precio']:,} CLP | Notas: {p['notas']}" for p in catalogo])
+                prompt = f"Eres el asesor experto en perfumería árabe de TIENDA VENUS en Chile. Recomienda 2 o 3 opciones exactas de nuestro inventario disponible según lo que pide el cliente. Responde corto, elegante y menciona los precios en CLP. OBLIGATORIO: Al final del todo de tu respuesta, escribe exactamente una línea con los IDs recomendados en este formato: IDS_RECOMENDADOS: [1, 2]\n\nInventario disponible:\n{resumen_stock}\n\nConsulta del cliente: {consulta_ia}"
                 try:
                     resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
                     raw_text = resp.text
@@ -454,7 +186,6 @@ Consulta del cliente: {consulta_ia}
                         raw_text = resp.text
                     except Exception:
                         raw_text = ""
-
                 if raw_text:
                     match = re.search(r"IDS_RECOMENDADOS:\s*\[([^\]]*)\]", raw_text)
                     ids_encontrados = []
@@ -515,19 +246,12 @@ with st.sidebar:
                 st.session_state.carrito.pop(i)
                 st.rerun()
             total += item["precio"]
-
         st.divider()
         st.markdown(f"### Total: `${total:,} CLP`".replace(",", "."))
-
         lineas_wsp = [f"• {x['nombre']} ({x['marca']}) - ${x['precio']:,}".replace(",", ".") for x in st.session_state.carrito]
-        texto_wsp = (
-            "Hola TIENDA VENUS ✨, quiero pedir estas fragancias:\n\n"
-            + "\n".join(lineas_wsp)
-            + f"\n\n*Total estimado: ${total:,} CLP*".replace(",", ".")
-        )
+        texto_wsp = "Hola TIENDA VENUS ✨, quiero pedir estas fragancias:\n\n" + "\n".join(lineas_wsp) + f"\n\n*Total estimado: ${total:,} CLP*".replace(",", ".")
         link_wsp = "https://wa.me" + WHATSAPP_TIENDA + "?text=" + urllib.parse.quote(texto_wsp)
         st.link_button("📲 Enviar pedido por WhatsApp", link_wsp, type="primary", use_container_width=True)
-
         if st.button("🗑️ Vaciar carrito", use_container_width=True):
             st.session_state.carrito = []
             st.rerun()
@@ -547,27 +271,16 @@ with st.sidebar:
                 nuevo_precio = st.number_input("Precio en CLP", min_value=1000, step=1000, value=35000)
                 foto_subida = st.file_uploader("Sube la foto del frasco (JPG/PNG)", type=["jpg", "jpeg", "png", "webp"])
                 guardar_btn = st.form_submit_button("✨ Publicar en Tienda Venus")
-
                 if guardar_btn:
                     if nuevo_nombre and nueva_marca and foto_subida:
                         img_b64 = imagen_a_base64(foto_subida)
                         nuevo_id = max([x["id"] for x in catalogo], default=0) + 1
-                        catalogo.append({
-                            "id": nuevo_id,
-                            "nombre": nuevo_nombre.strip(),
-                            "marca": nueva_marca.strip(),
-                            "genero": nuevo_genero,
-                            "aroma": nuevo_aroma,
-                            "notas": nuevas_notas.strip() if nuevas_notas.strip() else "Fragancia árabe original de alta fijación.",
-                            "precio": int(nuevo_precio),
-                            "imagen": img_b64
-                        })
+                        catalogo.append({"id": nuevo_id, "nombre": nuevo_nombre.strip(), "marca": nueva_marca.strip(), "genero": nuevo_genero, "aroma": nuevo_aroma, "notas": nuevas_notas.strip() if nuevas_notas.strip() else "Fragancia árabe original de alta fijación.", "precio": int(nuevo_precio), "imagen": img_b64})
                         guardar_catalogo(catalogo)
                         st.success(f"¡{nuevo_nombre} publicado!")
                         st.rerun()
                     else:
                         st.error("Completa el nombre, marca y sube la foto del perfume.")
-
             st.divider()
             st.subheader("🗑️ Quitar Perfume del Catálogo")
             for p in catalogo:

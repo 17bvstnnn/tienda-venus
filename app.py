@@ -15,9 +15,9 @@ st.set_page_config(page_title="TIENDA VENUS", page_icon="V", layout="wide", init
 components.html("""
 <script>
 const parentDoc = window.parent.document;
-if (!parentDoc.getElementById('crimson-particles')) {
+if (!parentDoc.getElementById('fuchsia-particles')) {
     const canvas = parentDoc.createElement('canvas');
-    canvas.id = 'crimson-particles';
+    canvas.id = 'fuchsia-particles';
     canvas.style.position = 'fixed';
     canvas.style.top = '0';
     canvas.style.left = '0';
@@ -30,13 +30,13 @@ if (!parentDoc.getElementById('crimson-particles')) {
     let w = canvas.width = window.parent.innerWidth;
     let h = canvas.height = window.parent.innerHeight;
     window.parent.addEventListener('resize', () => { w = canvas.width = window.parent.innerWidth; h = canvas.height = window.parent.innerHeight; });
-    const particles = Array.from({length: 55}, (_, idx) => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + 0.8, vx: (Math.random() - 0.5) * 0.35, vy: -(Math.random() * 0.55 + 0.15), isRed: idx % 3 === 0, alpha: Math.random() * 0.55 + 0.2 }));
+    const particles = Array.from({length: 70}, (_, idx) => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.8 + 1.0, vx: (Math.random() - 0.5) * 0.45, vy: -(Math.random() * 0.7 + 0.2), isPink: idx % 2 === 0, alpha: Math.random() * 0.65 + 0.25 }));
     function draw() {
         ctx.clearRect(0, 0, w, h);
         for (let p of particles) {
             ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.isRed ? `rgba(200, 16, 46, ${p.alpha})` : `rgba(184, 134, 11, ${p.alpha})`;
-            ctx.shadowBlur = 6; ctx.shadowColor = p.isRed ? '#C8102E' : '#D4AF37'; ctx.fill();
+            ctx.fillStyle = p.isPink ? `rgba(230, 0, 126, ${p.alpha})` : `rgba(10, 10, 10, ${p.alpha * 0.5})`;
+            ctx.shadowBlur = 8; ctx.shadowColor = p.isPink ? '#FF1E90' : '#0A0A0A'; ctx.fill();
             p.x += p.vx; p.y += p.vy;
             if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
             if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
@@ -53,11 +53,11 @@ setInterval(() => {
             const rect = card.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+            card.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.03)`;
         });
         card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) scale(1)'; });
     });
-}, 800);
+}, 700);
 </script>
 """, height=0)
 
@@ -65,38 +65,32 @@ st.markdown("""
 <style>
 @import url('https://googleapis.com');
 @keyframes darkShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
-@keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
-@keyframes floatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F6 60%, #F3EFEA 100%) !important; color: #0A0A0A !important; font-family: 'Montserrat', sans-serif !important; font-style: normal !important; }
-[data-testid="stSidebar"] { background-color: #0A0A0A !important; border-right: 2px solid #C8102E !important; }
-[data-testid="stSidebar"] * { color: #F9FAFB !important; }
-[data-testid="stSidebar"] input, [data-testid="stSidebar"] select, [data-testid="stSidebar"] textarea { background-color: #171717 !important; color: #FFFFFF !important; border: 1.5px solid #C8102E !important; }
+@keyframes floatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+@keyframes pulsePink { 0%, 100% { box-shadow: 0 0 18px rgba(230,0,126,0.45); } 50% { box-shadow: 0 0 38px rgba(255,30,144,0.85); } }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FB 60%, #FCEEF6 100%) !important; color: #0A0A0A !important; font-family: 'Montserrat', sans-serif !important; font-style: normal !important; }
+[data-testid="stSidebar"] { background-color: #0A0A0A !important; border-right: 3px solid #E6007E !important; }
+[data-testid="stSidebar"] * { color: #FFFFFF !important; }
+[data-testid="stSidebar"] input, [data-testid="stSidebar"] select, [data-testid="stSidebar"] textarea { background-color: #171717 !important; color: #FFFFFF !important; border: 2px solid #E6007E !important; }
 label, .stTextInput label, .stSelectbox label, .stExpander summary p { color: #0A0A0A !important; font-weight: 900 !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; }
 [data-testid="stSidebar"] label, [data-testid="stSidebar"] .stExpander summary p { color: #FFFFFF !important; }
-input, select, textarea { background-color: #FFFFFF !important; color: #0A0A0A !important; border: 1.5px solid #1F2937 !important; border-radius: 10px !important; }
-.top-announce { background: #0A0A0A; color: #FFFFFF; border-bottom: 3px solid #C8102E; text-align: center; padding: 11px 14px; border-radius: 10px; font-weight: 900; font-size: 0.86rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
-.trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 1.5rem; position: relative; z-index: 1; }
-.trust-box { background: #0A0A0A; border: 1.5px solid #1F2937; border-bottom: 3.5px solid #C8102E; border-radius: 14px; padding: 16px 12px; text-align: center; box-shadow: 0 8px 22px rgba(0,0,0,0.14); animation: floatCard 4s ease-in-out infinite; }
-.trust-title { color: #FFFFFF; font-size: 0.86rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
-.trust-sub { color: #FF3B5C; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
-.brands-bar { background: #0A0A0A; border-top: 2px solid #C8102E; border-bottom: 2px solid #C8102E; border-radius: 12px; padding: 15px 0; margin-bottom: 1.6rem; overflow: hidden; white-space: nowrap; position: relative; z-index: 1; box-shadow: 0 8px 20px rgba(0,0,0,0.16); }
-.brands-track { display: inline-block; animation: marqueeScroll 20s linear infinite; color: #FFFFFF; font-size: 1.08rem; font-weight: 900; letter-spacing: 0.26em; text-transform: uppercase; }
-.sec-heading { font-family: 'Montserrat', sans-serif !important; font-size: 1.5rem !important; font-weight: 900 !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: #0A0A0A !important; margin: 12px 0 16px 0 !important; text-align: center; }
-.perfume-card { position: relative; z-index: 1; background: #FFFFFF; border: 1.5px solid #E5E7EB; border-bottom: 4px solid #0A0A0A; border-radius: 20px; padding: 18px; margin-bottom: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.07); transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease; animation: floatCard 4.5s ease-in-out infinite; }
-.perfume-card:hover { border-color: #C8102E; border-bottom-color: #C8102E; box-shadow: 0 18px 40px rgba(200, 16, 46, 0.2); animation-play-state: paused; }
-.img-showcase { position: relative; background: #F9FAFB; border-radius: 14px; padding: 10px; text-align: center; height: 270px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+input, select, textarea { background-color: #FFFFFF !important; color: #0A0A0A !important; border: 2px solid #E6007E !important; border-radius: 10px !important; }
+.top-announce { background: #0A0A0A; color: #FFFFFF; border-bottom: 4px solid #E6007E; text-align: center; padding: 12px 14px; border-radius: 12px; font-weight: 900; font-size: 0.88rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(230,0,126,0.2); }
+.sec-heading { font-family: 'Montserrat', sans-serif !important; font-size: 1.55rem !important; font-weight: 900 !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: #0A0A0A !important; margin: 14px 0 16px 0 !important; text-align: center; border-bottom: 3px solid #E6007E; padding-bottom: 8px; }
+.perfume-card { position: relative; z-index: 1; background: #FFFFFF; border: 2px solid #F3D1E4; border-bottom: 5px solid #E6007E; border-radius: 20px; padding: 18px; margin-bottom: 18px; box-shadow: 0 10px 28px rgba(230,0,126,0.08); transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease; animation: floatCard 3.8s ease-in-out infinite; }
+.perfume-card:hover { border-color: #E6007E; box-shadow: 0 18px 42px rgba(230, 0, 126, 0.28); animation-play-state: paused; }
+.img-showcase { position: relative; background: #FFF9FC; border: 1.5px solid #FCE7F3; border-radius: 14px; padding: 10px; text-align: center; height: 270px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .img-showcase img { border-radius: 10px !important; object-fit: cover !important; height: 250px !important; width: 100% !important; transition: transform 0.4s ease; }
-.perfume-card:hover .img-showcase img { transform: scale(1.06); }
-.badge-oferta { position: absolute; top: 10px; left: 10px; background: #C8102E; color: #FFFFFF; font-size: 0.76rem; font-weight: 900; padding: 4px 12px; border-radius: 8px; letter-spacing: 0.1em; z-index: 2; text-transform: uppercase; }
-.badge-genero { display: inline-block; background: #0A0A0A; color: #FFFFFF; border: 1px solid #C8102E; padding: 3px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; }
-.stars-txt { color: #C8102E; font-size: 0.92rem; margin-top: 10px; letter-spacing: 2px; font-weight: 900; }
-.marca-txt { color: #C8102E; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 5px; }
-.nombre-txt { color: #0A0A0A; font-size: 1.24rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; margin: 4px 0 6px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.notas-txt { color: #4B5563; font-size: 0.86rem; line-height: 1.45; height: 42px; overflow: hidden; font-weight: 600; }
+.perfume-card:hover .img-showcase img { transform: scale(1.07); }
+.badge-oferta { position: absolute; top: 10px; left: 10px; background: #E6007E; color: #FFFFFF; font-size: 0.78rem; font-weight: 900; padding: 5px 13px; border-radius: 8px; letter-spacing: 0.1em; z-index: 2; text-transform: uppercase; box-shadow: 0 4px 12px rgba(230,0,126,0.4); }
+.badge-genero { display: inline-block; background: #0A0A0A; color: #FFFFFF; border: 1.5px solid #E6007E; padding: 3px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; }
+.stars-txt { color: #E6007E; font-size: 0.94rem; margin-top: 10px; letter-spacing: 2px; font-weight: 900; }
+.marca-txt { color: #E6007E; font-size: 0.84rem; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 5px; }
+.nombre-txt { color: #0A0A0A; font-size: 1.25rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; margin: 4px 0 6px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notas-txt { color: #374151; font-size: 0.86rem; line-height: 1.45; height: 42px; overflow: hidden; font-weight: 600; }
 .precio-antes { color: #9CA3AF; font-size: 0.9rem; text-decoration: line-through; margin-top: 8px; font-weight: 800; }
-.precio-txt { font-size: 1.58rem; font-weight: 900; color: #0A0A0A; margin: 0 0 12px 0; }
-div.stButton > button { min-height: 58px !important; padding: 14px 18px !important; background: linear-gradient(90deg, #0A0A0A, #262626, #0A0A0A) !important; background-size: 200% auto !important; animation: darkShimmer 4s linear infinite !important; color: #FFFFFF !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0.12em !important; border: 2px solid #C8102E !important; border-radius: 14px !important; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important; }
-div.stButton > button:hover { background: #C8102E !important; transform: translateY(-3px) scale(1.03) !important; box-shadow: 0 10px 26px rgba(200, 16, 46, 0.4) !important; }
+.precio-txt { font-size: 1.6rem; font-weight: 900; color: #0A0A0A; margin: 0 0 12px 0; }
+div.stButton > button { min-height: 58px !important; padding: 14px 18px !important; background: linear-gradient(90deg, #0A0A0A, #262626, #0A0A0A) !important; background-size: 200% auto !important; animation: darkShimmer 3.5s linear infinite !important; color: #FFFFFF !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0.12em !important; border: 2.5px solid #E6007E !important; border-radius: 14px !important; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important; box-shadow: 0 6px 18px rgba(230, 0, 126, 0.22) !important; }
+div.stButton > button:hover { background: #E6007E !important; transform: translateY(-3px) scale(1.03) !important; box-shadow: 0 10px 28px rgba(230, 0, 126, 0.55) !important; }
 div.stButton > button p, div.stButton > button span, div.stButton > button div { color: #FFFFFF !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0.12em !important; font-size: 1.04rem !important; }
 </style>
 """, unsafe_allow_html=True)
@@ -172,7 +166,8 @@ def mostrar_tarjeta_perfume(perfume, key_prefix):
     st.markdown('</div>', unsafe_allow_html=True)
 
 logo_b64 = obtener_logo_b64()
-logo_slider_img = f'<img src="data:image/png;base64,{logo_b64}" style="width:155px;height:155px;border-radius:50%;border:3px solid #C8102E;box-shadow:0 0 30px rgba(200,16,46,0.55);" />' if logo_b64 else ""
+logo_slider_img = f'<img src="data:image/png;base64,{logo_b64}" style="width:210px;height:210px;border-radius:50%;border:4px solid #E6007E;box-shadow:0 0 40px rgba(255,30,144,0.85);animation:logoPulse 2.5s infinite ease-in-out;" />' if logo_b64 else ""
+logo_bg_watermark = f'<img src="data:image/png;base64,{logo_b64}" style="position:fixed;top:54%;left:56%;transform:translate(-50%,-50%);width:520px;opacity:0.06;pointer-events:none;z-index:0;border-radius:50%;" />' if logo_b64 else ""
 
 catalogo = cargar_catalogo()
 if "carrito" not in st.session_state:
@@ -184,95 +179,44 @@ if "ia_ids" not in st.session_state:
 if "cat_rapida" not in st.session_state:
     st.session_state.cat_rapida = "Todos"
 
-st.markdown('<div class="top-announce">BIENVENIDOS A TIENDA VENUS • RETIRO GRATIS EN IRARRÁZAVAL 651, LOCAL J</div>', unsafe_allow_html=True)
+st.markdown(f'{logo_bg_watermark}<div class="top-announce">BIENVENIDOS A TIENDA VENUS • RETIRO GRATIS EN IRARRÁZAVAL 651, LOCAL J</div>', unsafe_allow_html=True)
 
 html_banner = f"""
-<!DOCTYPE html>
-<html>
-<head>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
-* {{ box-sizing: border-box; margin: 0; padding: 0; }}
-body {{ background: transparent; font-family: 'Montserrat', sans-serif; overflow: hidden; }}
-.slider-box {{ position: relative; width: 100%; height: 280px; border-radius: 22px; overflow: hidden; border: 2px solid #0A0A0A; border-top: 5px solid #C8102E; box-shadow: 0 14px 35px rgba(0,0,0,0.18); background: #0A0A0A; margin-bottom: 14px; }}
-.slide {{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-around; padding: 20px 40px; opacity: 0; transform: translateX(40px); transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1); }}
-.slide.active {{ opacity: 1; transform: translateX(0); }}
-.s1 {{ background: radial-gradient(circle at 20% 50%, #2B070E 0%, #0A0A0A 70%); }}
-.s2 {{ background: radial-gradient(circle at 80% 50%, #261D0D 0%, #0A0A0A 70%); }}
-.s3 {{ background: radial-gradient(circle at 50% 50%, #300810 0%, #0A0A0A 75%); }}
-.title-main {{ font-family: 'Cinzel', serif; font-size: clamp(2.1rem, 4.5vw, 3.6rem); font-weight: 800; letter-spacing: 0.2em; color: #FFFFFF; }}
-.sub-red {{ color: #FF2A4B; font-size: 0.98rem; font-weight: 900; letter-spacing: 0.16em; margin-top: 8px; text-transform: uppercase; }}
-.badge-pill {{ display: inline-block; background: #C8102E; color: #FFFFFF; font-size: 1.25rem; font-weight: 900; padding: 10px 26px; border-radius: 999px; margin-top: 14px; letter-spacing: 0.1em; border: 2px solid #FFFFFF; }}
-.dots {{ position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }}
-.dot {{ width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: 0.3s; }}
-.dot.active {{ background: #C8102E; width: 32px; border-radius: 99px; }}
-.trust-grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }}
-.trust-box {{ background: #0A0A0A; border: 1.5px solid #1F2937; border-bottom: 4px solid #C8102E; border-radius: 14px; padding: 13px 10px; text-align: center; }}
-.trust-title {{ color: #FFFFFF; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }}
-.trust-sub {{ color: #FF3B5C; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }}
-.brands-bar {{ background: #0A0A0A; border-top: 2px solid #C8102E; border-bottom: 2px solid #C8102E; border-radius: 12px; padding: 12px 0; overflow: hidden; white-space: nowrap; }}
-.brands-track {{ display: inline-block; animation: marqueeScroll 18s linear infinite; color: #FFFFFF; font-size: 1rem; font-weight: 900; letter-spacing: 0.25em; }}
-@keyframes marqueeScroll {{ 0% {{ transform: translateX(0%); }} 100% {{ transform: translateX(-50%); }} }}
+*{{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;}}
+@keyframes logoPulse{{0%,100%{{transform:scale(1);box-shadow:0 0 28px #E6007E;}}50%{{transform:scale(1.07);box-shadow:0 0 55px #FF1E90;}}}}
+@keyframes marq{{0%{{transform:translateX(0);}}100%{{transform:translateX(-50%);}}}}
+.box{{position:relative;width:100%;height:320px;border-radius:22px;overflow:hidden;border:3px solid #E6007E;background:#0A0A0A;margin-bottom:12px;}}
+.sl{{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;padding:20px;opacity:0;transform:translateX(40px);transition:all 0.7s ease;}}
+.sl.on{{opacity:1;transform:translateX(0);}}
+.t1{{font-size:46px;font-weight:900;letter-spacing:8px;color:#FFF;}}
+.t2{{color:#FF47A3;font-size:15px;font-weight:900;letter-spacing:3px;margin-top:8px;}}
+.pill{{display:inline-block;background:#E6007E;color:#FFF;font-size:20px;font-weight:900;padding:10px 26px;border-radius:99px;margin-top:14px;border:2px solid #FFF;}}
+.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}}
+.card{{background:#0A0A0A;border:1.5px solid #222;border-bottom:4px solid #E6007E;border-radius:12px;padding:12px 8px;text-align:center;}}
+.ct{{color:#FFF;font-size:13px;font-weight:900;margin-bottom:3px;}}
+.cs{{color:#FF47A3;font-size:11px;font-weight:800;}}
+.bar{{background:#0A0A0A;border-top:3px solid #E6007E;border-bottom:3px solid #E6007E;border-radius:10px;padding:12px 0;overflow:hidden;white-space:nowrap;}}
+.trk{{display:inline-block;animation:marq 15s linear infinite;color:#FFF;font-size:16px;font-weight:900;letter-spacing:4px;}}
 </style>
-</head>
-<body>
-<div class="slider-box">
-  <div class="slide s1 active">
-    <div>{logo_slider_img}</div>
-    <div style="text-align:center;">
-      <div class="title-main">TIENDA VENUS</div>
-      <div class="sub-red">ALTA PERFUMERÍA ÁRABE • MUJER • HOMBRE • UNISEX</div>
-      <div class="badge-pill">FRAGANCIAS DESDE $19.990 CLP</div>
-    </div>
-  </div>
-  <div class="slide s2">
-    <div style="text-align:center;">
-      <div class="title-main">TIENDA VENUS</div>
-      <div class="sub-red">RETIRO EN TIENDA TOTALMENTE GRATIS</div>
-      <div class="badge-pill">IRARRÁZAVAL 651, LOCAL J</div>
-    </div>
-    <div>{logo_slider_img}</div>
-  </div>
-  <div class="slide s3">
-    <div>{logo_slider_img}</div>
-    <div style="text-align:center;">
-      <div class="title-main">TIENDA VENUS</div>
-      <div class="sub-red">LATTAFA • RASASI • ARMAF • AFNAN • AL HARAMAIN</div>
-      <div class="badge-pill">PRODUCTOS 100% ORIGINALES Y SELLADOS</div>
-    </div>
-  </div>
-  <div class="dots">
-    <div class="dot active" onclick="goSlide(0)"></div>
-    <div class="dot" onclick="goSlide(1)"></div>
-    <div class="dot" onclick="goSlide(2)"></div>
-  </div>
+<div class="box">
+  <div class="sl on" style="background:radial-gradient(circle at 20% 50%,#3B0020,#0A0A0A 70%);"><div>{logo_slider_img}</div><div style="text-align:center;"><div class="t1">TIENDA VENUS</div><div class="t2">ALTA PERFUMERÍA ÁRABE • MUJER • HOMBRE • UNISEX</div><div class="pill">FRAGANCIAS DESDE $19.990 CLP</div></div></div>
+  <div class="sl" style="background:radial-gradient(circle at 80% 50%,#2E0019,#0A0A0A 70%);"><div style="text-align:center;"><div class="t1">TIENDA VENUS</div><div class="t2">RETIRO EN TIENDA TOTALMENTE GRATIS</div><div class="pill">IRARRÁZAVAL 651, LOCAL J</div></div><div>{logo_slider_img}</div></div>
+  <div class="sl" style="background:radial-gradient(circle at 50% 50%,#450026,#0A0A0A 75%);"><div>{logo_slider_img}</div><div style="text-align:center;"><div class="t1">TIENDA VENUS</div><div class="t2">LATTAFA • RASASI • ARMAF • AFNAN • AL HARAMAIN</div><div class="pill">PRODUCTOS 100% ORIGINALES Y SELLADOS</div></div></div>
 </div>
-<div class="trust-grid">
-  <div class="trust-box"><div class="trust-title">RETIRO EN TIENDA GRATIS</div><div class="trust-sub">IRARRÁZAVAL 651, LOCAL J</div></div>
-  <div class="trust-box"><div class="trust-title">PRODUCTOS 100% ORIGINALES</div><div class="trust-sub">PERFUMERÍA ÁRABE AUTÉNTICA</div></div>
-  <div class="trust-box"><div class="trust-title">ALTA FIJACIÓN Y ESTELA</div><div class="trust-sub">FRAGANCIAS DE LARGA DURACIÓN</div></div>
-  <div class="trust-box"><div class="trust-title">ASESORÍA PERSONALIZADA</div><div class="trust-sub">ENCUENTRA TU AROMA IDEAL</div></div>
+<div class="grid">
+  <div class="card"><div class="ct">RETIRO EN TIENDA GRATIS</div><div class="cs">IRARRÁZAVAL 651, LOCAL J</div></div>
+  <div class="card"><div class="ct">PRODUCTOS 100% ORIGINALES</div><div class="cs">PERFUMERÍA ÁRABE AUTÉNTICA</div></div>
+  <div class="card"><div class="ct">ALTA FIJACIÓN Y ESTELA</div><div class="cs">FRAGANCIAS DE LARGA DURACIÓN</div></div>
+  <div class="card"><div class="ct">ASESORÍA PERSONALIZADA</div><div class="cs">ENCUENTRA TU AROMA IDEAL</div></div>
 </div>
-<div class="brands-bar">
-  <div class="brands-track">LATTAFA • RASASI • ARMAF • AFNAN • MAISON ALHAMBRA • AL HARAMAIN • SWISS ARABIAN • LATTAFA • RASASI • ARMAF • AFNAN • MAISON ALHAMBRA • AL HARAMAIN • SWISS ARABIAN • </div>
-</div>
+<div class="bar"><div class="trk">LATTAFA • RASASI • ARMAF • AFNAN • MAISON ALHAMBRA • AL HARAMAIN • SWISS ARABIAN • LATTAFA • RASASI • ARMAF • AFNAN • MAISON ALHAMBRA • AL HARAMAIN • SWISS ARABIAN • </div></div>
 <script>
-let cur = 0;
-const slides = document.querySelectorAll('.slide');
-const dots = document.querySelectorAll('.dot');
-function goSlide(n) {{
-  slides[cur].classList.remove('active');
-  dots[cur].classList.remove('active');
-  cur = n;
-  slides[cur].classList.add('active');
-  dots[cur].classList.add('active');
-}}
-setInterval(() => goSlide((cur + 1) % slides.length), 3800);
+let i=0;const s=document.querySelectorAll('.sl');
+setInterval(()=>{{s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');}},3400);
 </script>
-</body>
-</html>
 """
-components.html(html_banner, height=455)
+components.html(html_banner, height=480)
 
 st.markdown('<div class="sec-heading">EXPLORA POR CATEGORÍA</div>', unsafe_allow_html=True)
 c_cat1, c_cat2, c_cat3, c_cat4, c_cat5 = st.columns(5)
@@ -354,7 +298,7 @@ else:
 
 with st.sidebar:
     if logo_b64:
-        st.markdown(f'<div style="text-align:center;margin-bottom:12px;"><img src="data:image/png;base64,{logo_b64}" style="width:115px;height:115px;border-radius:50%;border:2px solid #C8102E;box-shadow:0 0 20px rgba(200,16,46,0.45);" /></div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="text-align:center;margin-bottom:12px;"><img src="data:image/png;base64,{logo_b64}" style="width:145px;height:145px;border-radius:50%;border:3px solid #E6007E;box-shadow:0 0 28px rgba(230,0,126,0.7);" /></div>', unsafe_allow_html=True)
     st.markdown("## TU CARRITO")
     if not st.session_state.carrito:
         st.caption("Aún no agregas fragancias. Toca **'AGREGAR AL CARRITO'** en cualquier perfume.")
@@ -413,4 +357,5 @@ with st.sidebar:
                     st.rerun()
 
 st.divider()
-st.markdown("<p style='text-align:center;color:#0A0A0A;font-size:0.9rem;font-weight:900;letter-spacing:0.18em;'>TIENDA VENUS • IRARRÁZAVAL 651, LOCAL J • FRAGANCIAS ÁRABES 100% ORIGINALES</p>", unsafe_allow_html=True)
+logo_footer = f'<img src="data:image/png;base64,{logo_b64}" style="width:95px;height:95px;border-radius:50%;border:2.5px solid #E6007E;box-shadow:0 0 20px rgba(230,0,126,0.45);margin-bottom:10px;" /><br>' if logo_b64 else ""
+st.markdown(f"<div style='text-align:center;'>{logo_footer}<p style='color:#0A0A0A;font-size:0.95rem;font-weight:900;letter-spacing:0.18em;'>TIENDA VENUS • IRARRÁZAVAL 651, LOCAL J • FRAGANCIAS ÁRABES 100% ORIGINALES</p></div>", unsafe_allow_html=True)

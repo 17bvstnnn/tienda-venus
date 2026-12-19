@@ -67,27 +67,27 @@ st.markdown("""
 @keyframes marqueeScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
 @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
 @keyframes pulseGlow { 0%, 100% { box-shadow: 0 10px 35px rgba(0,0,0,0.85), 0 0 15px rgba(212,175,55,0.2); } 50% { box-shadow: 0 14px 45px rgba(0,0,0,0.95), 0 0 32px rgba(212,175,55,0.48); } }
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: radial-gradient(circle at 50% 0%, #19150D 0%, #090B10 60%, #050609 100%) !important; color: #F5F5F5 !important; font-family: 'Plus Jakarta Sans', sans-serif; }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: radial-gradient(circle at 50% 0%, #19150D 0%, #090B10 60%, #050609 100%) !important; color: #F5F5F5 !important; font-family: 'Montserrat', sans-serif !important; font-style: normal !important; }
 [data-testid="stSidebar"] { background-color: #0D1018 !important; border-right: 1px solid rgba(212, 175, 55, 0.28); }
 .hero-banner { position: relative; z-index: 1; background: linear-gradient(145deg, rgba(34, 29, 18, 0.9) 0%, rgba(11, 13, 18, 0.97) 100%); border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 22px; padding: 1.8rem 1rem 1.2rem 1rem; text-align: center; margin-bottom: 1.2rem; animation: pulseGlow 4s infinite ease-in-out; overflow: hidden; }
 .hero-title { font-family: 'Cinzel', serif !important; font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: 0.22em; background: linear-gradient(90deg, #AA771C 0%, #FCF6BA 25%, #D4AF37 50%, #FCF6BA 75%, #AA771C); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: goldShimmer 4.5s linear infinite; margin: 0 0 12px 0; }
 .marquee-wrap { width: 100%; overflow: hidden; border-top: 1px solid rgba(212, 175, 55, 0.25); padding-top: 9px; white-space: nowrap; }
-.marquee-track { display: inline-block; animation: marqueeScroll 18s linear infinite; color: #E6C775; font-size: 0.75rem; letter-spacing: 0.18em; font-weight: 600; }
+.marquee-track { display: inline-block; animation: marqueeScroll 18s linear infinite; color: #E6C775; font-size: 0.75rem; letter-spacing: 0.18em; font-weight: 700; }
 .perfume-card { position: relative; z-index: 1; background: linear-gradient(165deg, #161B28 0%, #0D1018 100%); border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 16px; padding: 12px; margin-bottom: 12px; transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease; transform-style: preserve-3d; }
 .perfume-card:hover { border-color: rgba(252, 246, 186, 0.9); box-shadow: 0 16px 35px rgba(0, 0, 0, 0.8), 0 0 24px rgba(212, 175, 55, 0.3); }
-.img-showcase { position: relative; background: #FFFFFF; border-radius: 12px; padding: 8px; text-align: center; overflow: hidden; }
-.img-showcase img { border-radius: 8px !important; object-fit: contain !important; max-height: 190px; width: 100%; }
-.badge-oferta { position: absolute; top: 8px; left: 8px; background: #D92D20; color: #FFFFFF; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.06em; z-index: 2; }
-.badge-genero { display: inline-block; background: rgba(212, 175, 55, 0.18); color: #F3D98B; border: 1px solid rgba(212, 175, 55, 0.45); padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
-.stars-txt { color: #FBBF24; font-size: 0.78rem; margin-top: 5px; letter-spacing: 1px; }
-.marca-txt { color: #D4AF37; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
-.nombre-txt { color: #FFFFFF; font-size: 1.05rem; font-weight: 700; margin: 2px 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.notas-txt { color: #94A3B8; font-size: 0.78rem; line-height: 1.35; height: 34px; overflow: hidden; }
-.precio-antes { color: #64748B; font-size: 0.82rem; text-decoration: line-through; margin-top: 6px; }
-.precio-txt { font-size: 1.3rem; font-weight: 800; color: #FCF6BA; margin: 0 0 8px 0; }
-div.stButton > button { background: linear-gradient(90deg, #AA771C, #FCF6BA, #D4AF37) !important; background-size: 200% auto !important; color: #0B0D12 !important; font-weight: 800 !important; border: none !important; border-radius: 10px !important; transition: all 0.25s ease !important; }
+.img-showcase { position: relative; background: #FFFFFF; border-radius: 12px; padding: 10px; text-align: center; height: 210px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.img-showcase img { border-radius: 8px !important; object-fit: cover !important; height: 190px !important; width: 100% !important; }
+.badge-oferta { position: absolute; top: 8px; left: 8px; background: #D92D20; color: #FFFFFF; font-size: 0.68rem; font-weight: 900; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.08em; z-index: 2; text-transform: uppercase; }
+.badge-genero { display: inline-block; background: rgba(212, 175, 55, 0.18); color: #F3D98B; border: 1px solid rgba(212, 175, 55, 0.45); padding: 2px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
+.stars-txt { color: #FBBF24; font-size: 0.78rem; margin-top: 6px; letter-spacing: 1px; }
+.marca-txt { color: #D4AF37; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3px; }
+.nombre-txt { color: #FFFFFF; font-size: 1.02rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; margin: 3px 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notas-txt { color: #94A3B8; font-size: 0.76rem; line-height: 1.35; height: 34px; overflow: hidden; font-weight: 500; }
+.precio-antes { color: #64748B; font-size: 0.8rem; text-decoration: line-through; margin-top: 6px; font-weight: 700; }
+.precio-txt { font-size: 1.28rem; font-weight: 900; color: #FCF6BA; margin: 0 0 8px 0; }
+div.stButton > button { background: linear-gradient(90deg, #AA771C, #FCF6BA, #D4AF37) !important; background-size: 200% auto !important; color: #0B0D12 !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0.08em !important; border: none !important; border-radius: 10px !important; transition: all 0.25s ease !important; }
 div.stButton > button:hover { background-position: right center !important; transform: scale(1.02) !important; box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5) !important; }
-div.stButton > button p, div.stButton > button span { color: #0B0D12 !important; font-weight: 800 !important; }
+div.stButton > button p, div.stButton > button span, div.stButton > button div { color: #0B0D12 !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0.08em !important; font-size: 0.85rem !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -116,7 +116,11 @@ def obtener_logo_b64():
 def cargar_catalogo():
     if os.path.exists(ARCHIVO_CATALOGO):
         with open(ARCHIVO_CATALOGO, "r", encoding="utf-8") as f:
-            return json.load(f)
+            datos = json.load(f)
+        if datos and not datos[0]["imagen"].startswith("data:image") and "https://pexels.com" not in datos[0]["imagen"]:
+            guardar_catalogo(PERFUMES_BASE)
+            return PERFUMES_BASE
+        return datos
     guardar_catalogo(PERFUMES_BASE)
     return PERFUMES_BASE
 
@@ -154,7 +158,7 @@ def mostrar_tarjeta_perfume(perfume, key_prefix):
     st.markdown('<div class="perfume-card">', unsafe_allow_html=True)
     st.markdown(f'<div class="img-showcase"><span class="badge-oferta">OFERTA</span><img src="{perfume["imagen"]}" /></div>', unsafe_allow_html=True)
     st.markdown(f'<div class="stars-txt">★★★★★ <span style="color:#94A3B8;font-size:0.7rem;">100% Original</span></div><div class="marca-txt">{perfume["marca"]} • <span class="badge-genero">{perfume["genero"]}</span></div><div class="nombre-txt">{perfume["nombre"]}</div><div class="notas-txt">{perfume["notas"]}</div><div class="precio-antes">${precio_antes:,} CLP</div><div class="precio-txt">${perfume["precio"]:,} CLP</div>'.replace(",", "."), unsafe_allow_html=True)
-    if st.button("🛒 Agregar al carrito", key=f"{key_prefix}_{perfume['id']}", use_container_width=True):
+    if st.button("🛒 AGREGAR AL CARRITO", key=f"{key_prefix}_{perfume['id']}", use_container_width=True):
         st.session_state.carrito.append(perfume)
         st.toast(f"✅ {perfume['nombre']} agregado al carrito")
     st.markdown('</div>', unsafe_allow_html=True)
@@ -175,22 +179,22 @@ if "cat_rapida" not in st.session_state:
 
 st.markdown(f'{logo_html_bg}<div class="hero-banner">{logo_html_hero}<h1 class="hero-title">TIENDA VENUS</h1><div class="marquee-wrap"><div class="marquee-track">✦ FRAGANCIAS ÁRABES ORIGINALES &nbsp;&nbsp;•&nbsp;&nbsp; MUJER • HOMBRE • UNISEX &nbsp;&nbsp;•&nbsp;&nbsp; ALTA FIJACIÓN &nbsp;&nbsp;•&nbsp;&nbsp; ENVÍOS A TODO CHILE &nbsp;&nbsp;•&nbsp;&nbsp; ✦ FRAGANCIAS ÁRABES ORIGINALES &nbsp;&nbsp;•&nbsp;&nbsp; MUJER • HOMBRE • UNISEX &nbsp;&nbsp;•&nbsp;&nbsp; ALTA FIJACIÓN &nbsp;&nbsp;•&nbsp;&nbsp; ENVÍOS A TODO CHILE &nbsp;&nbsp;•&nbsp;&nbsp;</div></div></div>', unsafe_allow_html=True)
 
-st.markdown("### 🏷️ Explora por Categoría")
+st.markdown("### 🏷️ EXPLORA POR CATEGORÍA")
 c_cat1, c_cat2, c_cat3, c_cat4, c_cat5 = st.columns(5)
-if c_cat1.button("✨ Todos", use_container_width=True):
+if c_cat1.button("✨ TODOS", use_container_width=True):
     st.session_state.cat_rapida = "Todos"
-if c_cat2.button("👩 Mujer", use_container_width=True):
+if c_cat2.button("👩 MUJER", use_container_width=True):
     st.session_state.cat_rapida = "Mujer"
-if c_cat3.button("🧔 Hombre", use_container_width=True):
+if c_cat3.button("🧔 HOMBRE", use_container_width=True):
     st.session_state.cat_rapida = "Hombre"
-if c_cat4.button("💎 Unisex", use_container_width=True):
+if c_cat4.button("💎 UNISEX", use_container_width=True):
     st.session_state.cat_rapida = "Unisex"
-if c_cat5.button("🔥 Dulces / Noche", use_container_width=True):
+if c_cat5.button("🔥 DULCES / NOCHE", use_container_width=True):
     st.session_state.cat_rapida = "Dulce / Vainilla"
 
-with st.expander("🤖 Asesor de Fragancias IA — ¿No sabes cuál elegir? Cuéntame qué estilo buscas", expanded=False):
+with st.expander("🤖 ASESOR DE FRAGANCIAS IA — ¿No sabes cuál elegir? Cuéntame qué estilo buscas", expanded=False):
     consulta_ia = st.text_input("Ej: Busco un perfume de mujer dulce que dure todo el día, o uno de hombre fresco para verano...")
-    if st.button("✨ Pedir recomendación", use_container_width=True):
+    if st.button("✨ PEDIR RECOMENDACIÓN", use_container_width=True):
         if consulta_ia.strip():
             with st.spinner("Analizando nuestras fragancias disponibles..."):
                 resumen_stock = "\n".join([f"- ID:{p['id']} | {p['nombre']} ({p['marca']}) | Género: {p['genero']} | Aroma: {p['aroma']} | Precio: ${p['precio']:,} CLP | Notas: {p['notas']}" for p in catalogo])
@@ -219,7 +223,7 @@ with st.expander("🤖 Asesor de Fragancias IA — ¿No sabes cuál elegir? Cué
         st.info(st.session_state.ia_texto)
         recomendados = [p for p in catalogo if p["id"] in st.session_state.ia_ids]
         if recomendados:
-            st.markdown("#### ✨ Fragancias recomendadas para ti (agrégalas directo aquí):")
+            st.markdown("#### ✨ FRAGANCIAS RECOMENDADAS PARA TI:")
             cols_ia = st.columns(len(recomendados))
             for i, perf_rec in enumerate(recomendados):
                 with cols_ia[i]:
@@ -246,7 +250,7 @@ for p in catalogo:
 
 st.write("")
 if not perfumes_filtrados:
-    st.warning("No encontramos fragancias con ese filtro. Toca '✨ Todos' arriba.")
+    st.warning("No encontramos fragancias con ese filtro. Toca '✨ TODOS' arriba.")
 else:
     cols = st.columns(4)
     for idx, perfume in enumerate(perfumes_filtrados):
@@ -256,9 +260,9 @@ else:
 with st.sidebar:
     if logo_b64:
         st.markdown(f'<div style="text-align:center;margin-bottom:8px;"><img src="data:image/png;base64,{logo_b64}" style="width:72px;height:72px;border-radius:50%;border:1.5px solid #D4AF37;box-shadow:0 0 15px rgba(212,175,55,0.4);" /></div>', unsafe_allow_html=True)
-    st.markdown("## 🛍️ Tu Carrito")
+    st.markdown("## 🛍️ TU CARRITO")
     if not st.session_state.carrito:
-        st.caption("Aún no agregas fragancias. Toca **'🛒 Agregar al carrito'** en cualquier perfume.")
+        st.caption("Aún no agregas fragancias. Toca **'🛒 AGREGAR AL CARRITO'** en cualquier perfume.")
     else:
         total = 0
         for i, item in enumerate(st.session_state.carrito):
@@ -269,12 +273,12 @@ with st.sidebar:
                 st.rerun()
             total += item["precio"]
         st.divider()
-        st.markdown(f"### Total: `${total:,} CLP`".replace(",", "."))
+        st.markdown(f"### TOTAL: `${total:,} CLP`".replace(",", "."))
         lineas_wsp = [f"• {x['nombre']} ({x['marca']}) - ${x['precio']:,}".replace(",", ".") for x in st.session_state.carrito]
         texto_wsp = "Hola TIENDA VENUS ✨, quiero pedir estas fragancias:\n\n" + "\n".join(lineas_wsp) + f"\n\n*Total estimado: ${total:,} CLP*".replace(",", ".")
         link_wsp = "https://wa.me" + WHATSAPP_TIENDA + "?text=" + urllib.parse.quote(texto_wsp)
-        st.link_button("📲 Enviar pedido por WhatsApp", link_wsp, type="primary", use_container_width=True)
-        if st.button("🗑️ Vaciar carrito", use_container_width=True):
+        st.link_button("📲 ENVIAR PEDIDO POR WHATSAPP", link_wsp, type="primary", use_container_width=True)
+        if st.button("🗑️ VACIAR CARRITO", use_container_width=True):
             st.session_state.carrito = []
             st.rerun()
 
@@ -292,7 +296,7 @@ with st.sidebar:
                 nuevas_notas = st.text_area("Descripción / Notas o inspiración")
                 nuevo_precio = st.number_input("Precio en CLP", min_value=1000, step=1000, value=35000)
                 foto_subida = st.file_uploader("Sube la foto del frasco (JPG/PNG)", type=["jpg", "jpeg", "png", "webp"])
-                guardar_btn = st.form_submit_button("✨ Publicar en Tienda Venus")
+                guardar_btn = st.form_submit_button("✨ PUBLICAR EN TIENDA VENUS")
                 if guardar_btn:
                     if nuevo_nombre and nueva_marca and foto_subida:
                         img_b64 = imagen_a_base64(foto_subida)
@@ -308,10 +312,10 @@ with st.sidebar:
             for p in catalogo:
                 col_p1, col_p2 = st.columns([3, 1])
                 col_p1.caption(f"{p['nombre']} (${p['precio']:,})".replace(",", "."))
-                if col_p2.button("Borrar", key=f"rm_prod_{p['id']}"):
+                if col_p2.button("BORRAR", key=f"rm_prod_{p['id']}"):
                     catalogo = [x for x in catalogo if x["id"] != p["id"]]
                     guardar_catalogo(catalogo)
                     st.rerun()
 
 st.divider()
-st.markdown("<p style='text-align:center;color:#94A3B8;font-size:0.85rem;'>✨ TIENDA VENUS • Fragancias Árabes Exclusivas</p>", unsafe_allow_html=True)
+st.markdown("<p style='text-align:center;color:#94A3B8;font-size:0.85rem;'>✨ TIENDA VENUS • FRAGANCIAS ÁRABES EXCLUSIVAS</p>", unsafe_allow_html=True)

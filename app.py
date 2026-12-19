@@ -17,12 +17,10 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# MOTOR DE PARTÍCULAS DE ORO EN VIVO + EFECTO TILT 3D INTERACTIVO
 components.html("""
 <script>
 const parentDoc = window.parent.document;
 
-// 1. Canvas de partículas doradas flotando en el fondo
 if (!parentDoc.getElementById('gold-particles')) {
     const canvas = parentDoc.createElement('canvas');
     canvas.id = 'gold-particles';
@@ -72,7 +70,6 @@ if (!parentDoc.getElementById('gold-particles')) {
     draw();
 }
 
-// 2. Efecto 3D interactivo al mover el mouse sobre cada tarjeta
 setInterval(() => {
     const cards = parentDoc.querySelectorAll('.perfume-card');
     cards.forEach(card => {
@@ -108,7 +105,7 @@ st.markdown("""
 
 @keyframes floatSlow {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
+    50% { transform: translateY(-5px); }
 }
 
 @keyframes pulseGlow {
@@ -133,7 +130,7 @@ st.markdown("""
     background: linear-gradient(145deg, rgba(34, 29, 18, 0.88) 0%, rgba(11, 13, 18, 0.96) 100%);
     border: 1px solid rgba(212, 175, 55, 0.55);
     border-radius: 22px;
-    padding: 2.3rem 1rem 1.4rem 1rem;
+    padding: 2.1rem 1rem 1.4rem 1rem;
     text-align: center;
     margin-bottom: 1.5rem;
     animation: pulseGlow 4s infinite ease-in-out;
@@ -145,7 +142,7 @@ st.markdown("""
     font-size: clamp(2.2rem, 5.5vw, 3.7rem);
     font-weight: 800;
     letter-spacing: 0.22em;
-    background: linear-gradient(90deg, #AA771C 0%, #FCF6BA 25%, #D4AF37 50%, #FCF6BA 75%, #AA771C 100%);
+    background: linear-gradient(90deg, #AA771C 0%, #FCF6BA 25%, #D4AF37 50%, #FCF6BA 75%, #AA771C);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -337,6 +334,13 @@ PERFUMES_BASE = [
     }
 ]
 
+def obtener_logo_b64():
+    for nombre_arch in ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp"]:
+        if os.path.exists(nombre_arch):
+            with open(nombre_arch, "rb") as f:
+                return base64.b64encode(f.read()).decode("utf-8")
+    return ""
+
 def cargar_catalogo():
     if os.path.exists(ARCHIVO_CATALOGO):
         with open(ARCHIVO_CATALOGO, "r", encoding="utf-8") as f:
@@ -395,6 +399,10 @@ def mostrar_tarjeta_perfume(perfume, key_prefix):
         st.toast(f"✅ {perfume['nombre']} agregado a tu pedido")
     st.markdown('</div>', unsafe_allow_html=True)
 
+logo_b64 = obtener_logo_b64()
+logo_html_hero = f'<img src="data:image/png;base64,{logo_b64}" style="width:96px;height:96px;border-radius:50%;border:2px solid #D4AF37;box-shadow:0 0 28px rgba(212,175,55,0.6);margin-bottom:12px;animation:floatSlow 4s ease-in-out infinite;" />' if logo_b64 else ""
+logo_html_bg = f'<img src="data:image/png;base64,{logo_b64}" style="position:fixed;top:52%;left:55%;transform:translate(-50%,-50%);width:430px;opacity:0.06;pointer-events:none;z-index:0;mix-blend-mode:lighten;" />' if logo_b64 else ""
+
 catalogo = cargar_catalogo()
 if "carrito" not in st.session_state:
     st.session_state.carrito = []
@@ -403,9 +411,11 @@ if "ia_texto" not in st.session_state:
 if "ia_ids" not in st.session_state:
     st.session_state.ia_ids = []
 
-st.markdown("""
+st.markdown(f"""
+{logo_html_bg}
 <div class="hero-banner">
-    <h1 class="hero-title">✨ TIENDA VENUS</h1>
+    {logo_html_hero}
+    <h1 class="hero-title">TIENDA VENUS</h1>
     <div class="marquee-wrap">
         <div class="marquee-track">
             ✦ FRAGANCIAS ÁRABES ORIGINALES &nbsp;&nbsp;•&nbsp;&nbsp; MUJER • HOMBRE • UNISEX &nbsp;&nbsp;•&nbsp;&nbsp; ALTA FIJACIÓN &nbsp;&nbsp;•&nbsp;&nbsp; ENVÍOS A TODO CHILE &nbsp;&nbsp;•&nbsp;&nbsp;
@@ -491,6 +501,8 @@ else:
             mostrar_tarjeta_perfume(perfume, f"cat_{idx}")
 
 with st.sidebar:
+    if logo_b64:
+        st.markdown(f'<div style="text-align:center;margin-bottom:8px;"><img src="data:image/png;base64,{logo_b64}" style="width:72px;height:72px;border-radius:50%;border:1.5px solid #D4AF37;box-shadow:0 0 15px rgba(212,175,55,0.4);" /></div>', unsafe_allow_html=True)
     st.markdown("## 🛍️ Tu Pedido")
     if not st.session_state.carrito:
         st.caption("Aún no agregas fragancias. Toca **'🛒 Agregar al pedido'** en cualquier perfume.")

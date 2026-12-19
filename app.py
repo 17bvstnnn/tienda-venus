@@ -73,23 +73,15 @@ st.markdown("""
 @keyframes darkShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
 @keyframes floatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
 @keyframes pulseChat { 0%, 100% { box-shadow: 0 10px 32px rgba(230,0,126,0.28); } 50% { box-shadow: 0 16px 46px rgba(255,30,144,0.7); } }
-
-[data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"], [data-testid="manage-app-button"],
-#MainMenu, footer, .viewerBadge_container__1QSob, [class^="viewerBadge_"], a[href*="streamlit.io"] {
-    display: none !important; visibility: hidden !important; height: 0 !important;
-}
-[data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {
-    display: flex !important; visibility: visible !important; height: auto !important; z-index: 999999 !important;
-}
-
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FB 60%, #FCEEF6 100%) !important; color: #0A0A0A !important; font-family: 'Montserrat', sans-serif !important; font-style: normal !important; }
+[data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"], [data-testid="manage-app-button"], #MainMenu, footer, .viewerBadge_container__1QSob, [class^="viewerBadge_"], a[href*="streamlit.io"] { display: none !important; visibility: hidden !important; height: 0 !important; }
+[data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] { display: flex !important; visibility: visible !important; height: auto !important; z-index: 999999 !important; }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FB 60%, #FCEEF6 100%) !important; color: #0A0A0A !important; font-family: 'Montserrat', sans-serif !important; }
 [data-testid="stSidebar"] { background-color: #0A0A0A !important; border-right: 4px solid #E6007E !important; }
 [data-testid="stSidebar"] * { color: #FFFFFF !important; }
 [data-testid="stSidebar"] input, [data-testid="stSidebar"] select, [data-testid="stSidebar"] textarea { background-color: #171717 !important; color: #FFFFFF !important; border: 2px solid #E6007E !important; }
 label, .stTextInput label, .stSelectbox label, .stExpander summary p { color: #0A0A0A !important; font-weight: 900 !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; }
 [data-testid="stSidebar"] label, [data-testid="stSidebar"] .stExpander summary p { color: #FFFFFF !important; }
 input, select, textarea { background-color: #FFFFFF !important; color: #0A0A0A !important; border: 2px solid #E6007E !important; border-radius: 10px !important; }
-
 .top-announce { background: #0A0A0A; color: #FFFFFF; border-bottom: 5px solid #E6007E; text-align: center; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 0.96rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(230,0,126,0.28); }
 .sec-heading { font-family: 'Montserrat', sans-serif !important; font-size: 1.5rem !important; font-weight: 900 !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; color: #0A0A0A !important; margin: 12px 0 16px 0 !important; text-align: center; border-bottom: 4px solid #E6007E; padding-bottom: 8px; }
 .advisor-panel { background: #0A0A0A; border: 3.5px solid #E6007E; border-radius: 22px; padding: 20px 18px; color: #FFFFFF; animation: pulseChat 3s infinite ease-in-out; margin-bottom: 14px; }
@@ -98,7 +90,6 @@ input, select, textarea { background-color: #FFFFFF !important; color: #0A0A0A !
 .advisor-title { font-size: 1.06rem; font-weight: 900; letter-spacing: 0.1em; color: #FFFFFF; text-transform: uppercase; }
 .advisor-status { font-size: 0.74rem; font-weight: 800; color: #FF47A3; letter-spacing: 0.12em; text-transform: uppercase; }
 .chat-bubble { background: #1A1A1A; border-left: 4px solid #E6007E; padding: 12px 14px; border-radius: 12px; font-size: 0.82rem; color: #F3F4F6; line-height: 1.45; font-weight: 600; margin-bottom: 10px; }
-
 .perfume-card { position: relative; z-index: 1; background: #FFFFFF; border: 2px solid #F3D1E4; border-bottom: 5px solid #E6007E; border-radius: 22px; padding: 18px; margin-bottom: 18px; box-shadow: 0 12px 32px rgba(230,0,126,0.1); transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease; animation: floatCard 3.8s ease-in-out infinite; }
 .perfume-card:hover { border-color: #E6007E; box-shadow: 0 20px 46px rgba(230, 0, 126, 0.32); animation-play-state: paused; }
 .img-showcase { position: relative; background: #FFF9FC; border: 1.5px solid #FCE7F3; border-radius: 14px; padding: 10px; text-align: center; height: 260px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -112,12 +103,81 @@ input, select, textarea { background-color: #FFFFFF !important; color: #0A0A0A !
 .notas-txt { color: #374151; font-size: 0.83rem; line-height: 1.4; height: 40px; overflow: hidden; font-weight: 600; }
 .precio-antes { color: #9CA3AF; font-size: 0.88rem; text-decoration: line-through; margin-top: 6px; font-weight: 800; }
 .precio-txt { font-size: 1.55rem; font-weight: 900; color: #0A0A0A; margin: 0 0 10px 0; }
-
-div.stButton > button { min-height: 56px !important; padding: 12px 16px !important; background: linear-gradient(90deg, #0A0A0A, #262626, #0A0A0A) !important; background-size: 200% auto !important; animation: darkShimmer 3.5s linear infinite !important; color: #FFFFFF !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0.1em !important; border: 2.5px solid #E6007E !important; border-radius: 14px !important; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important; box-shadow: 0 6px 18px rgba(230, 0, 126, 0.24) !important; }
+div.stButton > button { min-height: 56px !important; padding: 12px 16px !important; background: linear-gradient(90deg, #0A0A0A, #262626, #0A0A0A) !important; background-size: 200% auto !important; animation: darkShimmer 3.5s linear infinite !important; color: #FFFFFF !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; text-transform: uppercase !important; letter-spacing: 0.1em !important; border: 2.5px solid #E6007E !important; border-radius: 14px !important; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important; box-shadow: 0 6px 18px rgba(230, 0, 126, 0.24) !important; }
 div.stButton > button:hover { background: #E6007E !important; transform: translateY(-3px) scale(1.03) !important; box-shadow: 0 10px 28px rgba(230, 0, 126, 0.55) !important; }
-div.stButton > button p, div.stButton > button span, div.stButton > button div { color: #FFFFFF !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0.1em !important; font-size: 0.98rem !important; }
+div.stButton > button p, div.stButton > button span, div.stButton > button div { color: #FFFFFF !important; font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important; text-transform: uppercase !important; letter-spacing: 0.1em !important; font-size: 0.98rem !important; }
 </style>
 """, unsafe_allow_html=True)
+
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+ARCHIVO_CATALOGO = "catalogo_venus.json"
+WHATSAPP_TIENDA = "569" + "37385138"
+
+PERFUMES_BASE = [
+    {"id": 1, "nombre": "Yara (Rosa)", "marca": "Lattafa", "genero": "Mujer", "aroma": "Dulce / Vainilla", "notas": "Orquídea, heliotropo, frutas tropicales y vainilla cremosa estilo malvavisco.", "precio": 34990, "imagen": "https://pexels.com"},
+    {"id": 2, "nombre": "Khamrah", "marca": "Lattafa", "genero": "Unisex", "aroma": "Dulce / Vainilla", "notas": "Canela, nuez moscada, dátiles, praliné y vainilla licorosa (inspirado en Angels' Share).", "precio": 42990, "imagen": "https://pexels.com"},
+    {"id": 3, "nombre": "Hawas Ice", "marca": "Rasasi", "genero": "Hombre", "aroma": "Fresco / Cítrico", "notas": "Manzana fresca, limón italiano, menta helada y ámbar limpio de altísima duración.", "precio": 48990, "imagen": "https://pexels.com"},
+    {"id": 4, "nombre": "Club de Nuit Intense Man", "marca": "Armaf", "genero": "Hombre", "aroma": "Intenso / Amaderado", "notas": "Limón, piña ahumada, abedul y almizcle (inspirado en Creed Aventus).", "precio": 39990, "imagen": "https://pexels.com"},
+    {"id": 5, "nombre": "Delilah", "marca": "Maison Alhambra", "genero": "Mujer", "aroma": "Floral / Frutal", "notas": "Rosa turca, lichi, ruibarbo y almizcle blanco elegante (inspirado en Parfums de Marly Delina).", "precio": 32990, "imagen": "https://pexels.com"},
+    {"id": 6, "nombre": "9PM", "marca": "Afnan", "genero": "Hombre", "aroma": "Dulce / Vainilla", "notas": "Manzana, canela, flor de azahar, vainilla y haba tonka ideal para salir de noche.", "precio": 38990, "imagen": "https://pexels.com"}
+]
+
+def obtener_logo_b64():
+    for nombre_arch in ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp"]:
+        if os.path.exists(nombre_arch):
+            with open(nombre_arch, "rb") as f:
+                return base64.b64encode(f.read()).decode("utf-8")
+    return ""
+
+def cargar_catalogo():
+    if os.path.exists(ARCHIVO_CATALOGO):
+        with open(ARCHIVO_CATALOGO, "r", encoding="utf-8") as f:
+            datos = json.load(f)
+        if datos and not datos[0]["imagen"].startswith("data:image") and "https://pexels.com" not in datos[0]["imagen"]:
+            guardar_catalogo(PERFUMES_BASE)
+            return PERFUMES_BASE
+        return datos
+    guardar_catalogo(PERFUMES_BASE)
+    return PERFUMES_BASE
+
+def guardar_catalogo(lista):
+    with open(ARCHIVO_CATALOGO, "w", encoding="utf-8") as f:
+        json.dump(lista, f, ensure_ascii=False, indent=2)
+    if "GITHUB_TOKEN" in st.secrets and "GITHUB_REPO" in st.secrets:
+        try:
+            token = st.secrets["GITHUB_TOKEN"]
+            repo = st.secrets["GITHUB_REPO"]
+            url = f"https://github.com{repo}/contents/{ARCHIVO_CATALOGO}"
+            headers = {"Authorization": f"token {token}", "Accept": "application/vnd.github.v3+json"}
+            r = requests.get(url, headers=headers)
+            sha = r.json().get("sha") if r.status_code == 200 else None
+            contenido_b64 = base64.b64encode(json.dumps(lista, ensure_ascii=False, indent=2).encode("utf-8")).decode("utf-8")
+            payload = {"message": "Actualizar catalogo Tienda Venus", "content": contenido_b64}
+            if sha:
+                payload["sha"] = sha
+            requests.put(url, headers=headers, json=payload)
+        except Exception:
+            pass
+
+def imagen_a_base64(archivo_subido):
+    img = Image.open(archivo_subido)
+    img.thumbnail((600, 600))
+    if img.mode in ("RGBA", "P"):
+        img = img.convert("RGB")
+    buffer = BytesIO()
+    img.save(buffer, format="JPEG", quality=82)
+    b64 = base64.b64encode(buffer.getvalue()).decode("utf-8")
+    return f"data:image/jpeg;base64,{b64}"
+
+def mostrar_tarjeta_perfume(perfume, key_prefix):
+    precio_antes = int(perfume["precio"] * 1.25)
+    st.markdown('<div class="perfume-card">', unsafe_allow_html=True)
+    st.markdown(f'<div class="img-showcase"><span class="badge-oferta">OFERTA</span><img src="{perfume["imagen"]}" /></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="stars-txt">★★★★★ <span style="color:#4B5563;font-size:0.75rem;letter-spacing:0;">100% ORIGINAL</span></div><div class="marca-txt">{perfume["marca"]} • <span class="badge-genero">{perfume["genero"]}</span></div><div class="nombre-txt">{perfume["nombre"]}</div><div class="notas-txt">{perfume["notas"]}</div><div class="precio-antes">${precio_antes:,} CLP</div><div class="precio-txt">${perfume["precio"]:,} CLP</div>'.replace(",", "."), unsafe_allow_html=True)
+    if st.button("AGREGAR AL CARRITO", key=f"{key_prefix}_{perfume['id']}", use_container_width=True):
+        st.session_state.carrito.append(perfume)
+        st.toast(f"{perfume['nombre']} agregado al carrito")
+    st.markdown('</div>', unsafe_allow_html=True)
 
 logo_b64 = obtener_logo_b64()
 logo_slider_img = f'<img src="data:image/png;base64,{logo_b64}" style="width:325px;height:325px;border-radius:50%;border:6px solid #E6007E;box-shadow:0 0 60px rgba(255,30,144,0.98);animation:logoPulse 2.4s infinite ease-in-out;" />' if logo_b64 else ""

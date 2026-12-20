@@ -122,10 +122,11 @@ PERFUMES_BASE = [
     {"id": 6, "nombre": "9PM", "marca": "Afnan", "genero": "Hombre", "aroma": "Dulce / Vainilla", "notas": "Manzana, canela, flor de azahar, vainilla y haba tonka ideal para salir de noche.", "precio": 38990, "imagen": "https://pexels.com"}
 ]
 
-def obtener_logo_b64():
-    for nombre_arch in ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp"]:
-        if os.path.exists(nombre_arch):
-            with open(nombre_arch, "rb") as f:
+def cargar_img_local_b64(nombre_base):
+    for ext in [".png", ".jpg", ".jpeg", ".webp"]:
+        ruta = nombre_base + ext
+        if os.path.exists(ruta):
+            with open(ruta, "rb") as f:
                 return base64.b64encode(f.read()).decode("utf-8")
     return ""
 
@@ -179,7 +180,7 @@ def mostrar_tarjeta_perfume(perfume, key_prefix):
         st.toast(f"{perfume['nombre']} agregado al carrito")
     st.markdown('</div>', unsafe_allow_html=True)
 
-logo_b64 = obtener_logo_b64()
+logo_b64 = cargar_img_local_b64("logo")
 logo_slider_img = f'<img src="data:image/png;base64,{logo_b64}" style="width:325px;height:325px;border-radius:50%;border:6px solid #E6007E;box-shadow:0 0 60px rgba(255,30,144,0.98);animation:logoPulse 2.4s infinite ease-in-out;" />' if logo_b64 else ""
 logo_bg_watermark = f'<img src="data:image/png;base64,{logo_b64}" style="position:fixed;top:54%;left:56%;transform:translate(-50%,-50%);width:560px;opacity:0.06;pointer-events:none;z-index:0;border-radius:50%;" />' if logo_b64 else ""
 
@@ -195,35 +196,46 @@ if "cat_rapida" not in st.session_state:
 
 st.markdown(f'{logo_bg_watermark}<div class="top-announce">BIENVENIDOS A TIENDA VENUS • RETIRO GRATIS EN IRARRÁZAVAL 651, LOCAL J</div>', unsafe_allow_html=True)
 
-marcas_items = (
-    '<div class="b-item"><div style="font-family:\'Cinzel Decorative\',serif;font-size:38px;font-weight:900;letter-spacing:3px;">Lattafa</div><svg width="46" height="24" viewBox="0 0 42 22"><path d="M4 18 L10 6 L21 13 L32 6 L38 18 Z" fill="none" stroke="#E6007E" stroke-width="2.5"/><circle cx="21" cy="4" r="2.5" fill="#FF47A3"/></svg></div>'
-    '<div class="b-item"><div style="font-family:\'Orbitron\',sans-serif;font-size:36px;font-weight:900;letter-spacing:6px;">RIFFS</div><svg width="46" height="24" viewBox="0 0 42 22"><polygon points="21,2 34,11 21,20 8,11" fill="none" stroke="#E6007E" stroke-width="2.5"/><polygon points="21,6 28,11 21,16 14,11" fill="#FF47A3"/></svg></div>'
-    '<div class="b-item"><div style="font-family:\'Playfair Display SC\',serif;font-size:38px;font-weight:900;letter-spacing:5px;">RASASI</div><svg width="46" height="24" viewBox="0 0 42 22"><circle cx="21" cy="11" r="8" fill="none" stroke="#E6007E" stroke-width="2.5"/><path d="M15 11 L21 5 L27 11 L21 17 Z" fill="#FF47A3"/></svg></div>'
-    '<div class="b-item"><div style="font-family:\'Oswald\',sans-serif;font-size:40px;font-weight:700;letter-spacing:7px;">ARMAF</div><svg width="46" height="24" viewBox="0 0 42 22"><path d="M11 3 H31 V12 C31 17 21 20 21 20 C21 20 11 17 11 12 Z" fill="none" stroke="#E6007E" stroke-width="2.5"/><circle cx="21" cy="11" r="3" fill="#FF47A3"/></svg></div>'
-    '<div class="b-item"><div style="font-family:\'Josefin Sans\',sans-serif;font-size:38px;font-weight:700;letter-spacing:8px;">AFNAN</div><svg width="46" height="24" viewBox="0 0 42 22"><polygon points="21,2 24,9 32,9 26,13 28,20 21,16 14,20 16,13 10,9 18,9" fill="none" stroke="#E6007E" stroke-width="2.2"/></svg></div>'
-    '<div class="b-item"><div style="font-family:\'Cormorant Garamond\',serif;font-size:36px;font-weight:700;letter-spacing:4px;">MAISON ALHAMBRA</div><svg width="46" height="24" viewBox="0 0 42 22"><path d="M10 19 V10 C10 4 32 4 32 10 V19" fill="none" stroke="#E6007E" stroke-width="2.5"/><circle cx="21" cy="12" r="2.5" fill="#FF47A3"/></svg></div>'
-    '<div class="b-item"><div style="font-family:\'Cinzel\',serif;font-size:36px;font-weight:800;letter-spacing:5px;">AL HARAMAIN</div><svg width="46" height="24" viewBox="0 0 42 22"><polygon points="21,3 35,19 7,19" fill="none" stroke="#E6007E" stroke-width="2.5"/><circle cx="21" cy="14" r="2.5" fill="#FF47A3"/></svg></div>'
-)
+LISTA_MARCAS = [
+    ("LATTAFA", "marca_lattafa"),
+    ("RIFFS", "marca_riffs"),
+    ("RASASI", "marca_rasasi"),
+    ("ARMAF", "marca_armaf"),
+    ("AFNAN", "marca_afnan"),
+    ("MAISON ALHAMBRA", "marca_alhambra"),
+    ("AL HARAMAIN", "marca_haramain"),
+]
+
+bloques_marcas = []
+for nombre_m, archivo_m in LISTA_MARCAS:
+    m_b64 = cargar_img_local_b64(archivo_m)
+    if m_b64:
+        bloques_marcas.append(f'<div class="b-item"><img src="data:image/png;base64,{m_b64}" class="brand-logo-real" /></div>')
+    else:
+        bloques_marcas.append(f'<div class="b-item"><div class="brand-fallback">{nombre_m}</div></div>')
+
+marcas_items = "".join(bloques_marcas)
 
 html_banner = f"""
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{{box-sizing:border-box;margin:0;padding:0;}}
+*{{box-sizing:border-box;margin:0;padding:0;font-family:'Montserrat',sans-serif;}}
 @keyframes logoPulse{{0%,100%{{transform:scale(1);box-shadow:0 0 36px #E6007E;}}50%{{transform:scale(1.07);box-shadow:0 0 68px #FF1E90;}}}}
 @keyframes marq{{0%{{transform:translateX(0);}}100%{{transform:translateX(-50%);}}}}
 .box{{position:relative;width:100%;height:420px;border-radius:26px;overflow:hidden;border:4px solid #E6007E;background:#0A0A0A;margin-bottom:14px;}}
-.sl{{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;padding:20px;opacity:0;transform:translateX(40px);transition:all 0.7s ease;font-family:'Montserrat',sans-serif;}}
+.sl{{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;padding:20px;opacity:0;transform:translateX(40px);transition:all 0.7s ease;}}
 .sl.on{{opacity:1;transform:translateX(0);}}
 .t1{{font-size:54px;font-weight:900;letter-spacing:8px;color:#FFF;}}
 .t2{{color:#FF47A3;font-size:17px;font-weight:900;letter-spacing:3px;margin-top:8px;}}
 .pill{{display:inline-block;background:#E6007E;color:#FFF;font-size:22px;font-weight:900;padding:12px 30px;border-radius:99px;margin-top:16px;border:2.5px solid #FFF;}}
-.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;font-family:'Montserrat',sans-serif;}}
+.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}}
 .card{{background:#0A0A0A;border:2px solid #222;border-bottom:5px solid #E6007E;border-radius:14px;padding:15px 8px;text-align:center;}}
 .ct{{color:#FFF;font-size:14px;font-weight:900;margin-bottom:4px;}}
 .cs{{color:#FF47A3;font-size:12px;font-weight:800;}}
-.bar{{background:#0A0A0A;border-top:5px solid #E6007E;border-bottom:5px solid #E6007E;border-radius:16px;padding:26px 0;overflow:hidden;white-space:nowrap;box-shadow:0 10px 30px rgba(230,0,126,0.28);}}
-.trk{{display:inline-flex;align-items:center;gap:68px;animation:marq 18s linear infinite;color:#FFF;}}
-.b-item{{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}}
+.bar{{background:#0A0A0A;border-top:5px solid #E6007E;border-bottom:5px solid #E6007E;border-radius:16px;padding:22px 0;overflow:hidden;white-space:nowrap;box-shadow:0 10px 30px rgba(230,0,126,0.28);}}
+.trk{{display:inline-flex;align-items:center;gap:64px;animation:marq 18s linear infinite;}}
+.b-item{{display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;}}
+.brand-logo-real{{height:92px;width:auto;max-width:210px;object-fit:contain;background:#FFFFFF;padding:8px 16px;border-radius:12px;border:2.5px solid #E6007E;box-shadow:0 0 18px rgba(230,0,126,0.45);}}
+.brand-fallback{{color:#FFFFFF;font-size:32px;font-weight:900;letter-spacing:5px;border-bottom:3px solid #E6007E;padding-bottom:4px;}}
 </style>
 <div class="box">
   <div class="sl on" style="background:radial-gradient(circle at 20% 50%,#3B0020,#0A0A0A 70%);"><div>{logo_slider_img}</div><div style="text-align:center;"><div class="t1">TIENDA VENUS</div><div class="t2">ALTA PERFUMERÍA ÁRABE • MUJER • HOMBRE • UNISEX</div><div class="pill">FRAGANCIAS DESDE $19.990 CLP</div></div></div>
